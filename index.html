@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Canvas Lab Notebook | Open Studio Sketchbook & Physics Notes</title>
+    <meta name="description" content="Personal creative coding lab notebook, physics simulations, 2D platformer games, and HTML5 canvas experiments by Shadow-sama287.">
+    
+    <!-- Google Fonts: Lora (Editorial Serif), Caveat (Handwritten Annotation), Fira Code (Monospace) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fira+Code:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Lora:ital,wght@0,500;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- KaTeX for LaTeX Math Rendering -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="app-wrapper">
+        <!-- Top Navbar: Studio Header -->
+        <nav class="navbar">
+            <a href="#" class="brand-logo">
+                <div class="logo-icon"><i class="fa-solid fa-pen-nib"></i></div>
+                <div>
+                    <h1>Canvas Lab Notebook</h1>
+                </div>
+                <span class="badge">vol. 02</span>
+            </a>
+            <div class="nav-links">
+                <a href="https://github.com/Shadow-sama287" target="_blank" class="nav-link-btn">
+                    <i class="fa-brands fa-github"></i> GitHub Repo
+                </a>
+                <a href="https://hub.docker.com/repository/docker/karan287/firework-sim/general" target="_blank" class="nav-link-btn">
+                    <i class="fa-brands fa-docker"></i> Docker Hub
+                </a>
+            </div>
+        </nav>
+
+        <!-- Hero Section: Personal Notebook Annotations & Pinned Live Sketch -->
+        <section class="hero-section">
+            <div>
+                <div class="hero-title-group">
+                    <h2>Creative Coding & Physics Experiments</h2>
+                    <p>A personal studio sketchbook for testing 2D physics engines, particle motion math, collision algorithms, and small game loops built with HTML5 Canvas.</p>
+                </div>
+                <div class="hero-handwritten-note">
+                    <i class="fa-solid fa-arrow-turn-down"></i> <span>pinned live sketch #01 — mouse-reactive wave generator</span>
+                </div>
+                <!-- Margin Tally Stats -->
+                <div class="stats-bar">
+                    <div class="stat-card">
+                        <span class="stat-lbl">total entries:</span>
+                        <span class="stat-val" id="stat-total">16</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-lbl">live / docker:</span>
+                        <span class="stat-val" id="stat-deployed">3</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-lbl">sims & physics:</span>
+                        <span class="stat-val" id="stat-sims">11</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Taped Live Sketch Frame -->
+            <div class="hero-canvas-frame">
+                <div class="hero-canvas-box">
+                    <canvas id="bg-canvas"></canvas>
+                </div>
+                <div class="hero-canvas-caption">Fig 01. Active Trigonometric Sine Wave Loop</div>
+            </div>
+        </section>
+
+        <!-- Filter Tabs & Search Entry Bar -->
+        <section class="filter-container">
+            <div class="category-pills">
+                <button class="pill-btn active" data-category="all">⚡ All Entries</button>
+                <button class="pill-btn" data-category="simulations"><i class="fa-solid fa-atom"></i> Visual Simulations</button>
+                <button class="pill-btn" data-category="physics"><i class="fa-solid fa-bounce"></i> Physics & Collision</button>
+                <button class="pill-btn" data-category="games"><i class="fa-solid fa-gamepad"></i> 2D Games</button>
+                <button class="pill-btn" data-category="learning"><i class="fa-solid fa-graduation-cap"></i> Learning Steps</button>
+                <button class="pill-btn" data-category="templates"><i class="fa-solid fa-cubes"></i> Templates & Starters</button>
+            </div>
+            <div class="search-box">
+                <i class="fa-solid fa-pencil"></i>
+                <input type="text" id="search-input" class="search-input" placeholder="Filter by keyword, math, or tag...">
+            </div>
+        </section>
+
+        <!-- Projects Grid (Specimen Index Cards) -->
+        <main class="projects-grid" id="projects-grid">
+            <!-- Dynamic project cards rendered via app.js -->
+        </main>
+    </div>
+
+    <!-- Center Floating Lab Notebook Drawer Modal -->
+    <div class="drawer-backdrop" id="drawer-backdrop">
+        <div class="drawer-panel" id="drawer-panel">
+            <div class="drawer-header">
+                <div class="drawer-title-group">
+                    <h3 id="drawer-title">Experiment Title</h3>
+                    <span id="drawer-badge" class="status-badge deployed">Deployed</span>
+                </div>
+                <button class="close-drawer-btn" id="close-drawer-btn" title="Close Page"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <!-- Dual-Mode Tabs -->
+            <div class="drawer-tabs">
+                <button class="tab-btn active" data-tab="demo"><i class="fa-solid fa-play"></i> Interactive Live Demo</button>
+                <button class="tab-btn" data-tab="docs"><i class="fa-solid fa-book-open"></i> Lab Notes & Code Breakdown</button>
+            </div>
+
+            <div class="drawer-body">
+                <!-- Tab 1: Interactive Live Demo -->
+                <div class="tab-content active" id="tab-demo">
+                    <div class="canvas-runner-box" id="canvas-container">
+                        <!-- Native Canvas / Iframe injected here -->
+                    </div>
+
+                    <div class="canvas-top-bar" style="position: relative; top: 0; right: 0; margin-bottom: 1.25rem; justify-content: flex-end;">
+                        <button class="canvas-ctrl-btn" id="reset-canvas-btn"><i class="fa-solid fa-rotate-right"></i> Reset</button>
+                        <button class="canvas-ctrl-btn" id="fullscreen-canvas-btn"><i class="fa-solid fa-expand"></i> Fullscreen</button>
+                        <a href="#" target="_blank" class="canvas-ctrl-btn" id="live-external-btn" style="display: none; text-decoration: none;"><i class="fa-solid fa-arrow-up-right-from-square"></i> Open Live Site</a>
+                    </div>
+
+                    <!-- Parameter Tweaker Panel -->
+                    <div class="tweaker-panel" id="tweaker-panel">
+                        <h4><i class="fa-solid fa-sliders"></i> Real-Time Physics & Canvas Controls</h4>
+                        <div class="tweak-grid" id="tweak-grid">
+                            <!-- Dynamic Sliders Injected Here -->
+                        </div>
+                    </div>
+
+                    <!-- Command Box for Docker / Git -->
+                    <div class="cmd-box" id="cmd-box" style="display: none;">
+                        <i class="fa-solid fa-terminal" style="color: var(--ink-sim);"></i>
+                        <span class="cmd-text" id="cmd-text">docker run ...</span>
+                        <button class="copy-cmd-btn" id="copy-cmd-btn"><i class="fa-regular fa-copy"></i> Copy</button>
+                    </div>
+                </div>
+
+                <!-- Tab 2: Project Breakdown & Notes -->
+                <div class="tab-content" id="tab-docs">
+                    <div class="doc-section">
+                        <h4><i class="fa-solid fa-comment-dots" style="color: var(--ink-sim);"></i> Notebook Annotation & Development Journey</h4>
+                        <div class="narrative-quote" id="doc-story">
+                            <!-- Conversational story text injected here -->
+                        </div>
+                    </div>
+
+                    <div class="doc-section">
+                        <h4><i class="fa-solid fa-circle-check" style="color: var(--ink-games);"></i> Technical Takeaways & Insights</h4>
+                        <ul class="learnings-list" id="doc-learnings">
+                            <!-- Bullet points injected here -->
+                        </ul>
+                    </div>
+
+                    <div class="doc-section">
+                        <h4><i class="fa-solid fa-square-root-variable" style="color: var(--ink-templates);"></i> Math & Vector Formulas</h4>
+                        <div class="math-callout" id="doc-math">
+                            <!-- Math formula text injected here -->
+                        </div>
+                    </div>
+
+                    <div class="doc-section">
+                        <h4><i class="fa-solid fa-code" style="color: var(--ink-learning);"></i> Key Code Snippet</h4>
+                        <pre class="code-block"><code id="doc-code"><!-- Code snippet injected here --></code></pre>
+                    </div>
+
+                    <div class="doc-section" style="margin-top: 2rem;">
+                        <a href="#" target="_blank" class="nav-link-btn" id="github-link-btn" style="width: 100%; justify-content: center; background: var(--ink-primary); color: var(--bg-paper);">
+                            <i class="fa-brands fa-github"></i> View Repository on GitHub
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">Command copied to clipboard!</div>
+
+    <!-- Application Scripts -->
+    <script src="projects-data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

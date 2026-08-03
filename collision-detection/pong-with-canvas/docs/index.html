@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="../assets/favicon-32x32.png">
+    <title>Pong</title>
+
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="whole-container">
+
+        <div id="mobile-controls">
+            <div class="touch-zone top-left" id="touch-zone-p1-up"></div>
+            <div class="touch-zone top-right" id="touch-zone-p1-down"></div>
+            <div class="touch-zone bottom-left" id="touch-zone-p2-down"></div>
+            <div class="touch-zone bottom-right" id="touch-zone-p2-up"></div>
+
+            <button id="play-btn">⟁</button>
+        </div>
+
+        <button id="pause-btn">||</button>
+        
+        <div class="scoreboard">
+            <span id="player1-nametag" class="player-nametag">Player 1</span>
+            <span id="score-left">0</span>
+            <span id="separator">-</span>
+            <span id="score-right">0</span>
+            <span id="player2-nametag" class="player-nametag">Player 2</span>
+        </div>
+        <div class="game-container">
+            <div class="player1-container">
+                <button type="button" id="p1-up-button">
+                    <div class="top">W</div>
+                    <div class="bottom"></div>
+                </button>
+                <button type="button" id="p1-down-button">
+                    <div class="top">S</div>
+                    <div class="bottom"></div>
+                </button>
+            </div>
+            <canvas></canvas>
+            <div class="player2-container">
+                <button type="button" id="p2-up-button">
+                    <div class="top">⮙</div>
+                    <div class="bottom"></div>
+                </button>
+                <button type="button" id="p2-down-button">
+                    <div class="top">⮛</div>
+                    <div class="bottom"></div>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
